@@ -3,8 +3,12 @@
 	"extends": "@xnuk/tsconfig/base",
 	"compilerOptions": {
 		"lib": ["dom", "esnext"],
+		"types": ["node"],
+		"erasableSyntaxOnly": true,
 		"target": "ES2019",
 		"noEmit": true,
+		"isolatedDeclarations": false,
+
 		"jsxImportSource": "preact"
 	}
 }

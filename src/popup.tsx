@@ -1,4 +1,4 @@
-import { createContext, FunctionComponent as FC } from 'preact'
+import { createContext, type FunctionComponent as FC } from 'preact'
 import { useContext, useState } from 'preact/hooks'
 
 const popupName = 'souffle-popup'

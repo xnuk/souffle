@@ -29,7 +29,7 @@ const Tarto: FC<{
 const Existance: FC<{
 	exists: { readonly [key: string]: readonly string[] }
 }> = ({ exists }) => (
-	<ul className={styles.existance}>
+	<ul class={styles.existance}>
 		{Object.entries(exists).map(([key, value]) => (
 			<li key={key}>
 				{key}: {value.join(', ')}

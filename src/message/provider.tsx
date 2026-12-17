@@ -1,4 +1,4 @@
-import { createContext, FunctionComponent as FC } from 'preact'
+import { createContext, type FunctionComponent as FC } from 'preact'
 import { useState, useEffect, useContext } from 'preact/hooks'
 
 import { listen as websocket } from './websocket'

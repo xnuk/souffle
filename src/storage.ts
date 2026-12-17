@@ -1,12 +1,9 @@
 import { useState, useEffect } from 'preact/hooks'
 
-const enum StorageType {
-	Session,
-	Local,
-}
+export const SESSION = 'sessionStorage'
+export const LOCAL = 'localStorage'
 
-export const SESSION = StorageType.Session
-export const LOCAL = StorageType.Local
+type StorageType = typeof SESSION | typeof LOCAL
 
 interface GetSet<T> {
 	get(): T | null
@@ -14,8 +11,7 @@ interface GetSet<T> {
 }
 
 const getStorage = <T = unknown>(type: StorageType, key: string): GetSet<T> => {
-	const storage =
-		window[type === StorageType.Session ? 'sessionStorage' : 'localStorage']
+	const storage = window[type]
 
 	return {
 		get: () => {

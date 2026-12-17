@@ -1,4 +1,4 @@
-import { Config, useConfig } from './config'
+import { type Config, useConfig } from './config'
 import { JobIcon } from './job-icon'
 import { FishTimer } from './fish-timer'
 import type { FC, WithChildren } from './utils/preact'

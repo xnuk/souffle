@@ -1,6 +1,6 @@
 import { useState } from 'preact/hooks'
 
-import { useLogFilter, Line, User } from './message'
+import { useLogFilter, type Line, type User } from './message'
 import { isWorker } from './jobs'
 
 const stripSuffix = (source: string, suffix: string): string | null =>

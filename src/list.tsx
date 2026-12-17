@@ -74,7 +74,7 @@ export const List = () => {
 	}, [itemName, lastItemName, exists])
 
 	return (
-		<ul class="item-list">
+		<ul>
 			{history.map(name => (
 				<Item key={name} name={name} exists={existsCache[name]} />
 			))}

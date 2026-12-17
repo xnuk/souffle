@@ -142,10 +142,6 @@ export const listen = ({
 		},
 	)
 
-	if (process.env.NODE_ENV === 'development') {
-		;(window as any)['apiCall'] = apiCall
-	}
-
 	return () => {
 		unsubscribe.then(
 			func => func(),

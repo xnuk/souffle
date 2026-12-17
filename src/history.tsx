@@ -1,4 +1,4 @@
-import { createContext, FunctionComponent as FC } from 'preact'
+import { createContext, type FunctionComponent as FC } from 'preact'
 import { useContext } from 'preact/hooks'
 
 import { SESSION, useStorage } from './storage'
