@@ -3,7 +3,7 @@
 	"extends": "@xnuk/tsconfig/base",
 	"compilerOptions": {
 		"lib": ["dom", "esnext"],
-		"types": ["node"],
+		"types": ["node", "vite/client"],
 		"erasableSyntaxOnly": true,
 		"target": "ES2019",
 		"noEmit": true,

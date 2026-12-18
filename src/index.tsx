@@ -1,4 +1,14 @@
-import { hydrate, render } from 'preact'
+import { render } from 'preact'
 import { Main } from './app.tsx'
 import './index.css.ts'
-;(import.meta.hot != null ? hydrate : render)(<Main />, document.body)
+
+render(<Main />, document.body)
+
+if (import.meta.hot != null) {
+	import.meta.hot.accept('./app.tsx', mod => {
+		if (mod != null) {
+			const Main = mod['Main']
+			render(<Main />, document.body)
+		}
+	})
+}
