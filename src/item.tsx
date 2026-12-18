@@ -1,9 +1,27 @@
-import type { FC } from './utils/preact.ts'
+import type { FC, Children } from './utils/preact.ts'
 
-import { history, type Item as EntryItem } from './message/filters.ts'
-import { Popup } from './popup.tsx'
+import { type Item as EntryItem, removeItem } from './message/filters.ts'
+import { tartoUrl, openTarto, popupName } from './popup.ts'
 
 import * as styles from './item.module.css.ts'
+
+const Popup: FC<{
+	name: string
+	class: string
+	children: Children
+}> = ({ name, class: cn, children }) => (
+	<a
+		class={cn}
+		href={tartoUrl(name)}
+		target={popupName}
+		onClick={event => {
+			event.preventDefault()
+			openTarto(name)
+		}}
+	>
+		{children}
+	</a>
+)
 
 export const Item: FC<{ item: EntryItem }> = ({ item }) => {
 	const places = Object.entries(item.place)
@@ -24,11 +42,7 @@ export const Item: FC<{ item: EntryItem }> = ({ item }) => {
 			</Popup>
 			<button
 				class={styles.deleteItemBtn}
-				onClick={() => {
-					history.value = history.value.filter(
-						value => value.name !== item.name,
-					)
-				}}
+				onClick={() => removeItem(item.name)}
 			>
 				✘
 			</button>

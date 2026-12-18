@@ -8,10 +8,11 @@ import { Show } from '@preact/signals/utils'
 
 import type { FC } from './utils/preact'
 import { fishing, job } from './message/filters.ts'
+import { fisher } from './jobs.ts'
 
 import * as styles from './fish-timer.module.css.ts'
 
-const isFisher = computed(() => job.value === 18 || job.value === 0)
+const isFisher = computed(() => job.value === fisher || job.value === 0)
 
 export const FishTimer: FC<{}> = () => {
 	const startTime = useSignal<number | null>(null)

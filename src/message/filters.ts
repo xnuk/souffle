@@ -2,13 +2,12 @@ import { signal, action, computed } from '@preact/signals'
 
 import type { Line, User, Listener } from './common.ts'
 import { config } from '../config.ts'
-import { openTarto } from '../popup.tsx'
+import { openTarto } from '../popup.ts'
 import { SESSION, storageSignal } from '../storage.ts'
+import { isWorker } from '../jobs.ts'
 
 import { listen as websocket } from './websocket.ts'
 import { listen as plugin } from './plugin.ts'
-
-const isWorker = (job: number) => 8 <= job && job <= 18
 
 const stripSuffix = (source: string, suffix: string): string | null =>
 	source.endsWith(suffix) ? source.slice(0, -suffix.length) : null
@@ -148,6 +147,10 @@ const addExist = (found: { place: string; tab: number; count: number }) => {
 		},
 		...history.value.slice(1),
 	]
+}
+
+export const removeItem = (itemName: string): void => {
+	history.value = history.value.filter(value => value.name !== itemName)
 }
 
 const onLine = action((line: Line) => {
