@@ -33,7 +33,7 @@ const open = <T>(url: string, callback: (x: T) => void) => {
 			callback(res)
 		}
 
-		onClose(socket).then(handleClose)
+		onClose(socket).then(handleClose, () => {})
 	}
 
 	handleClose()
@@ -46,7 +46,7 @@ const open = <T>(url: string, callback: (x: T) => void) => {
 
 const getWebSocket = <T>(cb: (x: T) => void) => {
 	const qs = new URLSearchParams(window.location.search.replace(/^\?/, ''))
-	const host = qs.get('HOST_PORT') || ''
+	const host = qs.get('HOST_PORT') ?? ''
 
 	if (!/^wss?:\/\//.test(host)) return
 

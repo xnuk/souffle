@@ -1,16 +1,23 @@
-import type { FunctionComponent as FC } from 'preact'
+import { computed } from '@preact/signals'
+import { Show } from '@preact/signals/utils'
 
-import { useJobNumber } from './filters.ts'
+import type { FC } from './utils/preact.ts'
+import { job } from './message/filters.ts'
 import { iconViewbox, icons } from './jobs.ts'
 
-export const JobIcon: FC<{ class?: string }> = props => {
-	const num = useJobNumber(0)
-	const path = icons[num]
-	if (path == null) return <>{props.children}</>
+import * as toggle from './toggle-btn.module.css.ts'
 
-	return (
-		<svg class={props.class} viewBox={iconViewbox}>
-			<path d={path} />
-		</svg>
-	)
-}
+const path = computed(() => icons[job.value])
+
+export const JobIcon: FC<{}> = () => (
+	<Show
+		when={path}
+		fallback={<span class={toggle.buttonJobFallback}>설정</span>}
+	>
+		{path => (
+			<svg class={toggle.buttonJobIcon} viewBox={iconViewbox}>
+				<path d={path} />
+			</svg>
+		)}
+	</Show>
+)

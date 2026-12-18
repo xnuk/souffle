@@ -1,94 +1,67 @@
-import { type Config, useConfig } from './config.tsx'
+import { computed } from '@preact/signals'
+import { Show } from '@preact/signals/utils'
+
+import { type Config, config, setConfig } from './config.ts'
 import { JobIcon } from './job-icon.tsx'
 import { FishTimer } from './fish-timer.tsx'
-import type { FC, WithChildren } from './utils/preact.ts'
+import type { FC, Children } from './utils/preact.ts'
 
 import * as styles from './setting.module.css.ts'
-
 import * as toggle from './toggle-btn.module.css.ts'
 
 type CheckableKeys = {
 	[key in keyof Config]: boolean extends Config[key] ? key : never
 }[keyof Config]
 
-const Checkbox: WithChildren<{
+const Checkbox: FC<{
 	name: CheckableKeys
-}> = ({ name, children }) => {
-	const [checked, setChecked] = useConfig(name)
-
-	return (
-		<label class={styles.checkboxItem}>
-			<input
-				type="checkbox"
-				checked={checked}
-				onChange={event => setChecked(event.currentTarget.checked)}
-			/>
-			<span class={styles.checkboxText}>{children}</span>
-		</label>
-	)
-}
-
-const Subtext: WithChildren<{}> = ({ children }) => (
-	<span class={styles.subtext}>{children}</span>
+	children: Children
+}> = ({ name, children }) => (
+	<label class={styles.checkboxItem}>
+		<input
+			type="checkbox"
+			checked={config.value[name]}
+			onChange={event => setConfig(name, event.currentTarget.checked)}
+		/>
+		<span class={styles.checkboxText}>{children}</span>
+	</label>
 )
 
-const Preferences = () => (
-	<ul class={styles.section}>
-		<Checkbox name="tartoPopup">자동으로 타르토 열기</Checkbox>
-		<Checkbox name="hideWarrior">전투직일 때 목록 숨기기</Checkbox>
-		<Checkbox name="hideOnCombat">
-			전투 중 숨기기 <Subtext>(Cactbot 필요)</Subtext>
-		</Checkbox>
-		<Checkbox name="layoutMode">
-			크기 조정 모드 <Subtext>(위치 잠금 해제 필요)</Subtext>
-		</Checkbox>
-		<Checkbox name="debugMode">디버그 모드</Checkbox>
-	</ul>
-)
+const debugMode = computed(() => config.value.debugMode)
 
-const Job: FC<{}> = () => (
-	<JobIcon class={toggle.buttonJobIcon}>
-		<span class={toggle.buttonJobFallback}>설정</span>
-	</JobIcon>
-)
-
-const CloseButton: FC<{}> = () => <div class={toggle.closeButton}>×</div>
-
-const TheButton: FC<{}> = () => {
-	return (
+export const Setting: FC<{}> = () => (
+	<details class={styles.setting}>
 		<summary
 			class={toggle.buttonWindow}
 			onFocus={event => event.currentTarget.blur()}
 		>
 			<div class={toggle.buttonContent}>
-				<Job />
-				<CloseButton />
+				<JobIcon />
+				<div class={toggle.closeButton}>{'\xd7'}</div>
 				<FishTimer />
 			</div>
 		</summary>
-	)
-}
 
-const SettingMenu: WithChildren<{}> = ({ children }) => {
-	const [debugMode] = useConfig('debugMode')
+		<div class={styles.settingInner}>
+			<ul class={styles.section}>
+				<Checkbox name="tartoPopup">자동으로 타르토 열기</Checkbox>
+				<Checkbox name="hideWarrior">전투직일 때 목록 숨기기</Checkbox>
+				<Checkbox name="hideOnCombat">
+					전투 중 숨기기{' '}
+					<span class={styles.subtext}>(Cactbot 필요)</span>
+				</Checkbox>
+				<Checkbox name="layoutMode">
+					크기 조정 모드{' '}
+					<span class={styles.subtext}>(위치 잠금 해제 필요)</span>
+				</Checkbox>
+				<Checkbox name="debugMode">디버그 모드</Checkbox>
+			</ul>
 
-	return (
-		<details class={styles.setting}>
-			<TheButton />
-			<div class={styles.settingInner}>
-				{children}
-				{debugMode && (
-					<button onClick={() => window.location.reload()}>
-						새로고침~~~~
-					</button>
-				)}
-			</div>
-		</details>
-	)
-}
-
-export const Setting = () => (
-	<SettingMenu>
-		<Preferences />
-	</SettingMenu>
+			<Show when={debugMode}>
+				<button onClick={() => window.location.reload()}>
+					새로고침~~~~
+				</button>
+			</Show>
+		</div>
+	</details>
 )

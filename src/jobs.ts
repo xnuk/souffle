@@ -1,6 +1,3 @@
-export const isWorker = (job: number) => 8 <= job && job <= 18
-export const fisher = 18
-
 export const iconViewbox = '95 -921 809 842'
 export const icons = [
 	null,

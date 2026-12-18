@@ -52,7 +52,11 @@ const getApi = (() => {
 
 	return async (): Promise<OverlayPluginApi> => {
 		if (api != null) return api
+
+		// I have no idea what the OverlayPluginApi.ready looks like
+		// oxlint-disable-next-line typescript/strict-boolean-expressions
 		while (!(window as any).OverlayPluginApi?.ready) await delay(300)
+
 		return (api = (window as any).OverlayPluginApi)
 	}
 })()
@@ -70,7 +74,7 @@ const apiCall = async <K extends keyof CallParams>(
 	return new Promise(ok =>
 		api.callHandler(
 			JSON.stringify(
-				Object.assign(Object.create(null), { call }, data || {}),
+				Object.assign(Object.create(null), { call }, data ?? {}),
 			),
 			ok,
 		),
@@ -86,7 +90,7 @@ const getPlugin = async <T extends unknown>(
 		cb(data)
 	}
 
-	apiCall('subscribe', { events })
+	apiCall('subscribe', { events }).catch(() => {})
 	return () => apiCall('unsubscribe', { events })
 }
 

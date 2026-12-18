@@ -1,90 +1,72 @@
-import { useFishFilter, useJobNumber } from './filters.ts'
-import { fisher } from './jobs.ts'
-import { useEffect, useState } from 'preact/hooks'
+import {
+	computed,
+	useSignal,
+	useSignalEffect,
+	useComputed,
+} from '@preact/signals'
+import { Show } from '@preact/signals/utils'
+
 import type { FC } from './utils/preact'
+import { fishing, job } from './message/filters.ts'
 
 import * as styles from './fish-timer.module.css.ts'
 
-const useIsFisher = () => useJobNumber(fisher) === fisher
-
-const Timer = ({
-	start,
-	end,
-	class: className,
-}: {
-	start?: number | null
-	end?: number | null
-	class?: string
-}) => {
-	const [ms, setMs] = useState(0)
-
-	useEffect(() => {
-		if (start == null) return
-
-		if (end == null) {
-			const timeout = setInterval(() => {
-				const ms = Date.now() - start
-				setMs(ms)
-
-				// No fishing takes longer than 60s
-				if (ms > 60000) clearInterval(timeout)
-			}, 200)
-
-			setMs(0)
-
-			return () => clearInterval(timeout)
-		}
-
-		setMs(end - start)
-		return
-	}, [start, end])
-
-	return <div class={className}>{(ms / 1000).toFixed(1)}s</div>
-}
-
-const useFish = () => {
-	const state = useFishFilter()
-	const [cached, setCached] = useState('end' as 'start' | 'end')
-	if (state != null) setCached(state)
-	return cached
-}
+const isFisher = computed(() => job.value === 18 || job.value === 0)
 
 export const FishTimer: FC<{}> = () => {
-	const isFisher = useIsFisher()
-	const state = useFish()
-	const [startTime, setStartTime] = useState(null as number | null)
-	const [endTime, setEndTime] = useState(null as number | null)
-	const [show, setShow] = useState(false)
+	const startTime = useSignal<number | null>(null)
+	const endTime = useSignal<number | null>(null)
+	const show = useSignal(false)
+	const ms = useSignal(0)
 
-	const [firstLoad, setFirstLoad] = useState(false)
+	const label = useComputed(() => `${(ms.value / 1000).toFixed(1)}s`)
 
-	useEffect(() => {
+	useSignalEffect(() => {
 		// DO NOT TRUST TIMESTAMP VALUE FROM LOG
-		if (state === 'start') {
-			setStartTime(Date.now())
-			setEndTime(null)
-			setShow(true)
+		if (fishing.value === 'start') {
+			startTime.value = Date.now()
+			endTime.value = null
+			show.value = true
 			return
 		}
 
-		if (state === 'end') {
-			setEndTime(Date.now())
-			const timeout = setTimeout(() => setShow(false), 2500)
-			return () => clearTimeout(timeout)
+		endTime.value = Date.now()
+		const timeout = setTimeout(() => (show.value = false), 2500)
+		return () => clearTimeout(timeout)
+	})
+
+	useSignalEffect(() => {
+		const start = startTime.value
+		const end = endTime.value
+		if (start == null) return
+		if (end != null) {
+			ms.value = end - start
+			return
 		}
 
-		return
-	}, [state])
+		ms.value = 0
 
-	useEffect(() => {
-		setFirstLoad(true)
-	}, [])
+		const timeout = setInterval(() => {
+			const elapsed = Date.now() - start
+			ms.value = elapsed
 
-	return isFisher && firstLoad ? (
-		<Timer
-			class={`${styles.timer} ${show ? styles.show : styles.hide}`}
-			start={startTime}
-			end={endTime}
-		/>
-	) : null
+			// No fishing takes longer than 60s
+			if (elapsed > 60000) {
+				clearInterval(timeout)
+				show.value = false
+			}
+		}, 200)
+
+		return () => clearInterval(timeout)
+	})
+
+	return (
+		<Show when={isFisher}>
+			<div
+				class={`${styles.timer} ${show.value ? styles.show : styles.hide}`}
+			>
+				{label}
+			</div>
+		</Show>
+	)
 }

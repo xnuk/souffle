@@ -7,9 +7,38 @@
 	"rules": {
 		"curly": ["error", "multi-line", "consistent"],
 		"eqeqeq": ["error", "always", { "null": "ignore" }],
-		"import/extensions": ["error", "ignorePackages"]
-	},
-	"env": {
-		"builtin": true
+		"import/extensions": ["error", "ignorePackages"],
+		"no-restricted-imports": [
+			"error",
+			{
+				"paths": [
+					{
+						"name": "preact/hooks",
+						"message": "Use @preact/signals instead."
+					},
+					{
+						"name": "preact",
+						"importNames": [
+							"FunctionComponent",
+							"FunctionalComponent"
+						],
+						"message": "use `FC` of @/utils/preact.ts instead."
+					}
+				]
+			}
+		],
+		"typescript/strict-boolean-expressions": [
+			"error",
+			{
+				"allowAny": false,
+				"allowNullableBoolean": false,
+				"allowNullableEnum": false,
+				"allowNullableNumber": false,
+				"allowNullableObject": false,
+				"allowNullableString": false,
+				"allowNumber": false,
+				"allowString": false
+			}
+		]
 	}
 }

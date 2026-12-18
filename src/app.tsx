@@ -1,44 +1,35 @@
-import { useContext, useEffect } from 'preact/hooks'
+import { computed } from '@preact/signals'
+import { Show } from '@preact/signals/utils'
 
-import { useConfig } from './config.tsx'
+import { config } from './config.ts'
+import { inCombat, shouldCollect, listen } from './message/filters.ts'
+
 import { List } from './list.tsx'
-import { Provider } from './provider.tsx'
-import { useWorkerState, useMeFilter } from './filters.ts'
 import { Setting } from './setting.tsx'
 import { LayoutMode } from './layout-mode.tsx'
-import { InCombatContext } from './message/provider.tsx'
 
 import * as styles from './app.module.css.ts'
 
-import './index.css.ts'
+const hide = computed(() => config.value.hideOnCombat && inCombat.value)
 
-const App = () => {
-	const isWorker = useWorkerState()
-	const hideWarrior = useConfig('hideWarrior')[0]
-	const debugMode = useConfig('debugMode')[0]
-	const hideOnCombat = useConfig('hideOnCombat')[0]
-	const log = useMeFilter()
-	const inCombat = useContext(InCombatContext)
-
-	useEffect(() => {
-		if (debugMode && log != null) console.log(log)
-	}, [debugMode, log])
-
-	return (
-		<main
-			class={`${styles.app} ${
-				hideOnCombat && inCombat ? styles.hide : styles.show
-			}`}
-		>
-			<Setting />
-			{hideWarrior && !isWorker ? null : <List />}
-		</main>
-	)
-}
+const App = () => (
+	<main class={`${styles.app} ${hide.value ? styles.hide : styles.show}`}>
+		<Setting />
+		<Show when={shouldCollect}>
+			<List />
+		</Show>
+	</main>
+)
 
 export const Main = () => (
-	<Provider>
+	<>
 		<App />
 		<LayoutMode />
-	</Provider>
+	</>
 )
+
+const listener = listen()
+
+if (import.meta.hot != null) {
+	import.meta.hot.dispose(listener)
+}
