@@ -1,16 +1,16 @@
 import { useContext, useEffect } from 'preact/hooks'
 
-import { useConfig } from './config'
-import { List } from './list'
-import { Provider } from './provider'
-import { useWorkerState, useMeFilter } from './filters'
-import { Setting } from './setting'
-import { LayoutMode } from './layout-mode'
-import { InCombatContext } from './message'
+import { useConfig } from './config.tsx'
+import { List } from './list.tsx'
+import { Provider } from './provider.tsx'
+import { useWorkerState, useMeFilter } from './filters.ts'
+import { Setting } from './setting.tsx'
+import { LayoutMode } from './layout-mode.tsx'
+import { InCombatContext } from './message/provider.tsx'
 
-import * as styles from './app.module.css'
+import * as styles from './app.module.css.ts'
 
-import './index.css'
+import './index.css.ts'
 
 const App = () => {
 	const isWorker = useWorkerState()

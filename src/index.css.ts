@@ -1,5 +1,5 @@
 import { globalStyle, createGlobalTheme } from '@vanilla-extract/css'
-import { theme } from './theme.css'
+import { theme } from './theme.css.ts'
 
 const reset = () => {
 	globalStyle('*', {

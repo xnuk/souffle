@@ -6,7 +6,8 @@
 	},
 	"rules": {
 		"curly": ["error", "multi-line", "consistent"],
-		"eqeqeq": ["error", "always", { "null": "ignore" }]
+		"eqeqeq": ["error", "always", { "null": "ignore" }],
+		"import/extensions": ["error", "ignorePackages"]
 	},
 	"env": {
 		"builtin": true

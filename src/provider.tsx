@@ -1,9 +1,9 @@
 import type { FunctionComponent as FC } from 'preact'
 
-import { MessageProvider } from './message/provider'
-import { HistoryProvider } from './history'
-import { PopupProvider } from './popup'
-import { ConfigProvider } from './config'
+import { MessageProvider } from './message/provider.tsx'
+import { HistoryProvider } from './history.tsx'
+import { PopupProvider } from './popup.tsx'
+import { ConfigProvider } from './config.tsx'
 
 const injectProviders =
 	(...providers: FC<{}>[]): FC<{}> =>

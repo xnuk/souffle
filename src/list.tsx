@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'preact/hooks'
 
-import { useHistory } from './history'
-import { usePopup } from './popup'
-import { useConfig } from './config'
-import { tartoUrl, Item } from './item'
-import { useItemQueryFilter, useExistsItemQueryFilter } from './filters'
+import { useHistory } from './history.tsx'
+import { usePopup } from './popup.tsx'
+import { useConfig } from './config.tsx'
+import { tartoUrl, Item } from './item.tsx'
+import { useItemQueryFilter, useExistsItemQueryFilter } from './filters.ts'
 
 export const List = () => {
 	const [history, modifyHistory] = useHistory()

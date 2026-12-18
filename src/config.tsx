@@ -1,7 +1,7 @@
 import { createContext, type FunctionComponent as FC } from 'preact'
 import { useContext } from 'preact/hooks'
 
-import { LOCAL, useStorage } from './storage'
+import { LOCAL, useStorage } from './storage.ts'
 
 const defaultConfig = {
 	version: 1,

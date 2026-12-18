@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css'
-import { theme } from './theme.css'
-import { px, square } from './utils/css'
+import { theme } from './theme.css.ts'
+import { px, square } from './utils/css.ts'
 
 const size = 50
 const sized = style(square(px(size)))

@@ -1,11 +1,11 @@
-import { type Config, useConfig } from './config'
-import { JobIcon } from './job-icon'
-import { FishTimer } from './fish-timer'
-import type { FC, WithChildren } from './utils/preact'
+import { type Config, useConfig } from './config.tsx'
+import { JobIcon } from './job-icon.tsx'
+import { FishTimer } from './fish-timer.tsx'
+import type { FC, WithChildren } from './utils/preact.ts'
 
-import * as styles from './setting.module.css'
+import * as styles from './setting.module.css.ts'
 
-import * as toggle from './toggle-btn.module.css'
+import * as toggle from './toggle-btn.module.css.ts'
 
 type CheckableKeys = {
 	[key in keyof Config]: boolean extends Config[key] ? key : never

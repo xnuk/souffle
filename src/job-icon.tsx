@@ -1,7 +1,7 @@
 import type { FunctionComponent as FC } from 'preact'
 
-import { useJobNumber } from './filters'
-import { iconViewbox, icons } from './jobs'
+import { useJobNumber } from './filters.ts'
+import { iconViewbox, icons } from './jobs.ts'
 
 export const JobIcon: FC<{ class?: string }> = props => {
 	const num = useJobNumber(0)

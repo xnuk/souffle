@@ -1,7 +1,7 @@
 import { createContext, type FunctionComponent as FC } from 'preact'
 import { useContext } from 'preact/hooks'
 
-import { SESSION, useStorage } from './storage'
+import { SESSION, useStorage } from './storage.ts'
 
 const HistoryContext = createContext<
 	readonly [string[], (_: string[]) => void]

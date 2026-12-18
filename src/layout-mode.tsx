@@ -1,7 +1,7 @@
 import { useCallback } from 'preact/hooks'
-import { useConfig } from './config'
+import { useConfig } from './config.tsx'
 
-import { container, text } from './layout-mode.module.css'
+import { container, text } from './layout-mode.module.css.ts'
 
 export const LayoutMode = () => {
 	const [layoutMode, setLayoutMode] = useConfig('layoutMode')

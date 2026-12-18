@@ -5,7 +5,7 @@ import {
 	showPoppable,
 	hidePoppable,
 	slowTransition,
-} from './toggle-btn.module.css'
+} from './toggle-btn.module.css.ts'
 
 export const fishTimer = style({ position: 'relative' })
 

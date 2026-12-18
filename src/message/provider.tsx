@@ -1,9 +1,9 @@
 import { createContext, type FunctionComponent as FC } from 'preact'
 import { useState, useEffect, useContext } from 'preact/hooks'
 
-import { listen as websocket } from './websocket'
-import { listen as plugin } from './plugin'
-import type { Line, User, Listener } from './'
+import { listen as websocket } from './websocket.ts'
+import { listen as plugin } from './plugin.ts'
+import type { Line, User, Listener } from './common.ts'
 
 const MessageContext = createContext(null as Line | null)
 const UserNameContext = createContext(null as User | null)

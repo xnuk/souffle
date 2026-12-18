@@ -1,9 +1,9 @@
 import type { FunctionComponent as FC } from 'preact'
 
-import { useHistory } from './history'
-import { Popup } from './popup'
+import { useHistory } from './history.tsx'
+import { Popup } from './popup.tsx'
 
-import * as styles from './item.module.css'
+import * as styles from './item.module.css.ts'
 
 const tartoUrlPrefix =
 	'https://ff14.tar.to/item/list/?redirect=true&quick-search-option=item&limit=2&keyword='

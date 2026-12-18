@@ -1,9 +1,9 @@
-import { useFishFilter, useJobNumber } from './filters'
-import { fisher } from './jobs'
+import { useFishFilter, useJobNumber } from './filters.ts'
+import { fisher } from './jobs.ts'
 import { useEffect, useState } from 'preact/hooks'
 import type { FC } from './utils/preact'
 
-import * as styles from './fish-timer.module.css'
+import * as styles from './fish-timer.module.css.ts'
 
 const useIsFisher = () => useJobNumber(fisher) === fisher
 
