@@ -119,12 +119,8 @@ export const history = storageSignal<History>(
 )
 
 const addItem = (itemName: string) => {
-	const newone = history.value
-		.filter(value => value.name !== itemName)
-		.slice(0, 100)
-
-	newone.unshift({ name: itemName, place: {} })
-	history.value = newone
+	const filtered = history.value.filter(value => value.name !== itemName)
+	history.value = [{ name: itemName, place: {} }, ...filtered].slice(0, 100)
 
 	lastLogUpdate = Date.now()
 }
@@ -142,7 +138,7 @@ const addExist = (found: { place: string; tab: number; count: number }) => {
 	const ins = `${found.count}개(${found.tab}탭)`
 	if (orig.includes(ins)) return
 
-	const newone = [
+	history.value = [
 		{
 			name: first.name,
 			place: {
@@ -152,8 +148,6 @@ const addExist = (found: { place: string; tab: number; count: number }) => {
 		},
 		...history.value.slice(1),
 	]
-
-	history.value = newone
 }
 
 const onLine = action((line: Line) => {
