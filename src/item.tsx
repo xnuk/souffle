@@ -2,19 +2,14 @@ import type { FunctionComponent as FC } from 'preact'
 
 import { useHistory } from './history'
 import { Popup } from './popup'
-import { find } from './find-item-number'
 
 import * as styles from './item.module.css'
 
-export const tartoUrl = (name: string) => {
-	const index = find(name)
+const tartoUrlPrefix =
+	'https://ff14.tar.to/item/list/?redirect=true&quick-search-option=item&limit=2&keyword='
 
-	return index === -1
-		? 'https://ff14.tar.to/item/list/' +
-				'?redirect=true&quick-search-option=item&limit=2&keyword=' +
-				encodeURIComponent(name)
-		: 'https://ff14.tar.to/item/view/' + index
-}
+export const tartoUrl = (name: string) =>
+	tartoUrlPrefix + encodeURIComponent(name)
 
 const Tarto: FC<{
 	name: string
