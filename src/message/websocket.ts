@@ -1,4 +1,4 @@
-import { delay, decodeQuerystring } from '../utils'
+import { delay } from '../utils'
 import type { Listener, Line } from './'
 
 const closeOnError = (socket: WebSocket) =>
@@ -46,8 +46,8 @@ const open = <T>(url: string, callback: (x: T) => void) => {
 }
 
 const getWebSocket = <T>(cb: (x: T) => void) => {
-	const qs = decodeQuerystring(window.location.search.replace(/^\?/, ''))
-	const host = qs['HOST_PORT'] || ''
+	const qs = new URLSearchParams(window.location.search.replace(/^\?/, ''))
+	const host = qs.get('HOST_PORT') || ''
 
 	if (!/^wss?:\/\//.test(host)) return
 
