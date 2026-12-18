@@ -11,7 +11,7 @@
 	"scripts": {
 		"build": "vite build",
 		"dev": "vite",
-		"lint": "oxlint"
+		"lint": "oxlint --type-aware --type-check"
 	},
 	"packageManager": "pnpm@12.29.0",
 	"devEngines": {
@@ -30,10 +30,12 @@
 		"@xnuk/tsconfig": "^4.1.0",
 		"oxfmt": "^0.83.0",
 		"oxlint": "^1.98.0",
+		"tsrs": "7.1.0-rc.5",
 		"typescript": "^7.0.2",
 		"vite": "^8.4.4"
 	},
 	"dependencies": {
+		"@preact/signals": "^2.12.0",
 		"preact": "^11.3.0"
 	}
 }
