@@ -11,9 +11,9 @@ export const storageSignal = <T = unknown>(
 	merge: (old: T | null) => T,
 ): Signal<T> => {
 	const storage = window[type]
-	const str = storage.getItem(key)
 	let old: T | null = null
 	try {
+		const str = storage.getItem(key)
 		if (str != null) old = JSON.parse(str) as T
 	} catch {}
 
