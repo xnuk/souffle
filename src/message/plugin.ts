@@ -1,5 +1,4 @@
-import { delay } from '../utils'
-import type { Listener, Line } from './'
+import { delay, type Listener, type Line } from './common.ts'
 
 interface OverlayPluginApi {
 	callHandler(json: string, cb: (data: unknown) => void): void

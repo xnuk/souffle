@@ -1,5 +1,4 @@
-import { delay } from '../utils'
-import type { Listener, Line } from './'
+import { delay, type Listener, type Line } from './common.ts'
 
 const closeOnError = (socket: WebSocket) =>
 	(socket.onerror = () => socket.close())
