@@ -59,9 +59,10 @@ const jobNumber = (line: Line, user: User | null): number | null => {
 		user != null &&
 		line[0] === '03' &&
 		eq(line[2], user.id) &&
-		line[3] === user.name
+		line[3] === user.name &&
+		line[4] != null
 	) {
-		return parseInt(line[4] ?? '0', 16)
+		return parseInt(line[4], 16) | 0
 	}
 	return null
 }
@@ -86,8 +87,8 @@ const fishCode = (code: number) => {
 
 const fish = (line: Line, user: User | null): 'start' | 'end' | null => {
 	if (user == null) return null
-	if (line[0] === '41' && line[2] === '150001') {
-		const code = parseInt(line[3] ?? '0', 16)
+	if (line[0] === '41' && line[2] === '150001' && line[3] != null) {
+		const code = parseInt(line[3], 16) | 0
 		return code > 0 ? fishCode(code) : null
 	}
 	return null
