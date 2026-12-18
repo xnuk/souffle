@@ -53,8 +53,9 @@ export const List = () => {
 			lastItemName == null ||
 			exists == null ||
 			Date.now() - lastLogUpdate > 700
-		)
+		) {
 			return
+		}
 
 		setExistsCache(prev => {
 			const orig: readonly string[] =
@@ -64,7 +65,7 @@ export const List = () => {
 			return {
 				...prev,
 				[lastItemName]: {
-					...(prev[lastItemName] || {}),
+					...prev[lastItemName],
 					[exists.place]: orig.includes(ins)
 						? orig
 						: orig.concat([ins]),

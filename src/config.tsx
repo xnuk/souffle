@@ -14,10 +14,9 @@ const defaultConfig = {
 
 export type Config = typeof defaultConfig
 
-const ConfigContext = createContext([
-	defaultConfig as Readonly<Config>,
-	(_: Readonly<Config>) => {},
-] as const)
+const ConfigContext = createContext<
+	readonly [Readonly<Config>, (_: Readonly<Config>) => void]
+>([defaultConfig, () => {}] as const)
 
 export const ConfigProvider: FC = ({ children }) => {
 	const [config, setConfig] = useStorage(LOCAL, 'config', defaultConfig)

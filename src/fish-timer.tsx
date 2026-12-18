@@ -49,7 +49,7 @@ const useFish = () => {
 	return cached
 }
 
-export const FishTimer: FC<{}> = ({}) => {
+export const FishTimer: FC<{}> = () => {
 	const isFisher = useIsFisher()
 	const state = useFish()
 	const [startTime, setStartTime] = useState(null as number | null)

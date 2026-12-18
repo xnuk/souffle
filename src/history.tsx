@@ -3,10 +3,9 @@ import { useContext } from 'preact/hooks'
 
 import { SESSION, useStorage } from './storage'
 
-const HistoryContext = createContext([
-	[] as string[],
-	(_: string[]) => {},
-] as const)
+const HistoryContext = createContext<
+	readonly [string[], (_: string[]) => void]
+>([[], () => {}])
 
 export const HistoryProvider: FC = ({ children }) => (
 	<HistoryContext.Provider

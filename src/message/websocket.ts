@@ -26,7 +26,7 @@ const open = <T>(url: string, callback: (x: T) => void) => {
 			let res: T
 			try {
 				res = JSON.parse(data)
-			} catch (_) {
+			} catch {
 				return
 			}
 

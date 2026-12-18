@@ -51,8 +51,9 @@ const jobNumber = (line: Line, user: User | null): number | null => {
 		line[0] === '03' &&
 		eq(line[2], user.id) &&
 		line[3] === user.name
-	)
+	) {
 		return parseInt(line[4] || '0', 16)
+	}
 	return null
 }
 

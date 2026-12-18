@@ -19,7 +19,7 @@ const getStorage = <T = unknown>(type: StorageType, key: string): GetSet<T> => {
 			if (str == null) return null
 			try {
 				return JSON.parse(str) as T
-			} catch (_) {
+			} catch {
 				return null
 			}
 		},
