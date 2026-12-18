@@ -62,7 +62,6 @@ interface WsMsg<T, M> {
 }
 
 type Chat = WsMsg<'Chat', string>
-type ChangeZone = WsMsg<'ChangeZone', { zoneID: number }>
 type SendCharName = WsMsg<
 	'SendCharName',
 	{
@@ -74,9 +73,8 @@ type SendCharName = WsMsg<
 export const listen = ({
 	onLine,
 	onUser,
-	onZone,
 }: Listener): (() => void) | undefined =>
-	getWebSocket<Chat | ChangeZone | SendCharName>(data => {
+	getWebSocket<Chat | SendCharName>(data => {
 		if (data.msgtype === 'SendCharName' && onUser != null) {
 			const { charID, charName } = data.msg
 			return onUser({
@@ -87,9 +85,5 @@ export const listen = ({
 
 		if (data.msgtype === 'Chat' && onLine != null) {
 			return onLine(data.msg.split('|') as Line)
-		}
-
-		if (data.msgtype === 'ChangeZone' && onZone != null) {
-			return onZone(data.msg.zoneID)
 		}
 	})

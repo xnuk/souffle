@@ -17,11 +17,6 @@ interface ChangePrimaryPlayer {
 	charName: string
 }
 
-interface ChangeZone {
-	type: 'ChangeZone'
-	zoneID: number
-}
-
 interface InCombatChangedEvent {
 	type: 'onInCombatChangedEvent'
 	detail: {
@@ -41,7 +36,6 @@ interface PlayerChangedEvent {
 type DataEvent =
 	| LogLine
 	| ChangePrimaryPlayer
-	| ChangeZone
 	| InCombatChangedEvent
 	| PlayerChangedEvent
 
@@ -100,14 +94,12 @@ const getPlugin = async <T extends unknown>(
 export const listen = ({
 	onLine,
 	onUser,
-	onZone,
 	onInCombatChange,
 }: Listener): (() => void) => {
 	const unsubscribe = getPlugin<DataEvent>(
 		[
 			'LogLine',
 			'ChangePrimaryPlayer',
-			'ChangeZone',
 			'onInCombatChangedEvent',
 			'onPlayerChangedEvent',
 		],
@@ -123,10 +115,6 @@ export const listen = ({
 				})
 			}
 
-			if (data.type === 'ChangeZone' && onZone != null) {
-				return onZone(data.zoneID)
-			}
-
 			if (
 				data.type === 'onInCombatChangedEvent' &&
 				onInCombatChange != null
@@ -137,7 +125,6 @@ export const listen = ({
 
 			if (data.type === 'onPlayerChangedEvent') {
 				return
-				// console.log(data)
 			}
 		},
 	)
