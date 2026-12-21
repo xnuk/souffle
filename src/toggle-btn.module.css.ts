@@ -1,4 +1,4 @@
-import { style } from '@vanilla-extract/css'
+import { style, fontFace } from '@vanilla-extract/css'
 import { theme } from './theme.css.ts'
 import { px, square } from './utils/css.ts'
 
@@ -47,11 +47,20 @@ export const buttonInlineBase = style(
 	'buttonInlineBase',
 )
 
+const jobIcon = fontFace([
+	{
+		src: "url('./job-icon.woff2') format('woff2')",
+		fontDisplay: 'block',
+		unicodeRange: 'U+20, U+F001-F02B',
+	},
+])
+
 export const buttonJobIcon = style([
 	buttonInlineBase,
 	{
-		fill: 'white',
-		padding: px(size * 0.2),
+		fontFamily: jobIcon,
+		fontSize: px(36),
+		color: 'white',
 	},
 ])
 
