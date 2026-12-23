@@ -18,9 +18,14 @@ jobs:
     - uses: pnpm/setup@v3
 
     - run: pnpm ci
-    - run: pnpm build
+    - name: pnpm build
+      run: >
+        echo '```' >> "$GITHUB_STEP_SUMMARY" &&
+        pnpm build >> "$GITHUB_STEP_SUMMARY" &&
+        echo '```' >> "$GITHUB_STEP_SUMMARY"
       env:
         NODE_ENV: production
+        NO_COLOR: 'true'
 
     - uses: actions/upload-pages-artifact@v5
       with:
