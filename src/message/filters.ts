@@ -32,23 +32,63 @@ const itemQuery = (line: Line): string | null => {
 	return message?.match(/^\uE0BB([^\uE000-\uE3FF\n]+)\uE03C?$/)?.[1] ?? null
 }
 
-const existsQuery = (
-	line: Line,
-): { place: string; tab: number; count: number } | null => {
+type Exist = { place: string; tab?: string; count: number }
+
+const toNumber = (x: string) => Number(x.replace(/[^0-9]+/g, ''))
+
+const existsRegexes: readonly (readonly [
+	RegExp,
+	(groups: { [key: string]: string }) => Exist | null,
+])[] = [
+	[
+		/^(?<place>초코보 가방|[^\s]{1,20}의 소지품|소지품)(?: (?<tab>[0-9]+)번 탭)?에 (?<count>[,0-9]+)개 있습니다\.$/,
+		groups => ({
+			place: groups['place']!.replace(/의 소지품$/, ''),
+			tab: `${groups['tab'] ?? '1'}탭`,
+			count: toNumber(groups['count']!),
+		}),
+	],
+	[
+		/^(?<place>[^\s]{1,20})의 .{1,20} 부위에 장비하고 있습니다\.$/,
+		groups => ({ place: groups['place']!, tab: '장비 중', count: 1 }),
+	],
+	[
+		/^.{1,20}에 장비하고 있습니다\.$/,
+		() => ({ place: '장비함', tab: '장비 중', count: 1 }),
+	],
+	[
+		/^장비함 (?:.{1,20}) 부위에 (?<count>[,0-9]+)개 있습니다\.$/,
+		groups => ({ place: '장비함', count: toNumber(groups['count']!) }),
+	],
+	[
+		/^추억의 보관함 (?:.{1,20}) 칸에 (?<count>[,0-9]+)개 있습니다\.$/,
+		groups => ({
+			place: '추억의 보관함',
+			count: toNumber(groups['count']!),
+		}),
+	],
+	[
+		/^환상의 옷장에 (?<count>[,0-9]+)개 있습니다\.$/,
+		groups => ({
+			place: '환상의 옷장',
+			count: toNumber(groups['count']!),
+		}),
+	],
+]
+
+const existsQuery = (line: Line): Exist | null => {
 	const systemMessage = getSystemMessage(line)
 	if (systemMessage == null) return null
 
-	const test = systemMessage.match(
-		/^(초코보 가방|.{0,20}의 소지품|소지품)(?: ([0-9]+)번 탭)?에 ([,0-9]+)개 있습니다.$/,
-	)
+	for (const [regex, converter] of existsRegexes) {
+		const match = regex.exec(systemMessage)
+		if (match == null) continue
 
-	if (test == null) return null
-
-	return {
-		place: test[1]!.replace(/의 소지품$/, ''),
-		tab: Number((test[2] ?? '1').replace(/[^0-9]+/g, '')),
-		count: Number(test[3]!.replace(/[^0-9]+/g, '')),
+		const result = converter(match.groups ?? {})
+		if (result != null) return result
 	}
+
+	return null
 }
 
 const eq = (a: string, b: string) => a.toLowerCase() === b.toLowerCase()
@@ -124,7 +164,7 @@ const addItem = (itemName: string) => {
 	lastLogUpdate = Date.now()
 }
 
-const addExist = (found: { place: string; tab: number; count: number }) => {
+const addExist = (found: Exist) => {
 	const now = Date.now()
 	if (now - lastLogUpdate > 700) return
 
@@ -134,7 +174,7 @@ const addExist = (found: { place: string; tab: number; count: number }) => {
 	lastLogUpdate = now
 
 	const orig = first.place[found.place] ?? []
-	const ins = `${found.count}개(${found.tab}탭)`
+	const ins = `${found.count}개${found.tab == null ? '' : `(${found.tab})`}`
 	if (orig.includes(ins)) return
 
 	history.value = [
