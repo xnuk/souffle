@@ -74,6 +74,20 @@ const existsRegexes: readonly (readonly [
 			count: toNumber(groups['count']!),
 		}),
 	],
+	[
+		/^(?<count>[,0-9]+)개 가지고 있습니다\.$/,
+		groups => ({
+			place: '소지품',
+			count: toNumber(groups['count']!),
+		}),
+	],
+	[
+		/^(?<place>[^\s]{1,20})[이가] (?<count>[,0-9]+)개 소지하고 있습니다\.$/,
+		groups => ({
+			place: groups['place']!,
+			count: toNumber(groups['count']!),
+		}),
+	],
 ]
 
 const existsQuery = (line: Line): Exist | null => {
